@@ -43,6 +43,7 @@ namespace xmrig {
 class AccessLog;
 class ApiRouter;
 class BindHost;
+class CCClient;
 class Controller;
 class DonateSplitter;
 class ISplitter;
@@ -93,6 +94,7 @@ private:
 
     AccessLog *m_accessLog;
     ApiRouter *m_api    = nullptr;
+    CCClient *m_ccReporter = nullptr;
     Controller *m_controller;
     CustomDiff m_customDiff;
     DonateSplitter *m_donate;

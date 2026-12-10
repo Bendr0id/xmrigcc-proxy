@@ -41,6 +41,7 @@
 #include "Counters.h"
 #include "log/AccessLog.h"
 #include "log/ShareLog.h"
+#include "cc/CCClient.h"
 #include "proxy/Events.h"
 #include "proxy/events/ConnectionEvent.h"
 #include "proxy/Login.h"
@@ -97,6 +98,12 @@ xmrig::Proxy::Proxy(Controller *controller) :
     m_workers   = new Workers(controller);
 
     m_timer = new Timer(this);
+
+#   ifdef XMRIG_FEATURE_HTTP
+    if (controller->config()->ccServer().isEnabled()) {
+        m_ccReporter = new CCClient(controller);
+    }
+#   endif
 
 #   ifdef XMRIG_FEATURE_API
     m_api = new ApiRouter(controller);
@@ -160,6 +167,10 @@ xmrig::Proxy::~Proxy()
     delete m_debug;
     delete m_workers;
 
+#   ifdef XMRIG_FEATURE_HTTP
+    delete m_ccReporter;
+#   endif
+
 #   ifdef XMRIG_FEATURE_TLS
     delete m_tls;
 #   endif
@@ -180,6 +191,12 @@ void xmrig::Proxy::connect()
     }
 
     m_timer->start(1000, 1000);
+
+#   ifdef XMRIG_FEATURE_HTTP
+    if (m_ccReporter) {
+        m_ccReporter->start();
+    }
+#   endif
 }
 
 

@@ -1,8 +1,13 @@
-# Unreleased
+# 3.5.0
 * Synched changes to XMRigCC 3.5.0 (xmrig-6.26.0)
   * RandomX V2 (`rx/2`)
 * Removed Virel RandomX variant (`rx/vrl`) [DEAD]
 * Removed Tuske RandomX variant (`rx/tuske`) [DEAD]
+* Added proxy monitoring: a "cc-server" section makes the proxy push the same ClientStatus document a miner pushes (client/setClientStatus, bearer token), so proxies and miners share one model, one endpoint and one dashboard
+* Proxy status reports id, version, bind address, upstream pool, miners (now/max), workers, upstreams (active/error) and hashrate; the dashboard graphs miners connected and hashrate per proxy
+* Proxy config exchange: the dashboard can pull the running config, edit it and push it back - the proxy applies it through its own config file watcher, no restart needed
+* Fixed hashrate unit: the proxy reports kH/s while the dashboard expects H/s, so pushed hashrate is now scaled
+* Hardened "cc-server.url" parsing: a malformed url disables the status push instead of aborting the proxy, and out-of-range ports are rejected instead of silently truncated
 
 # 3.4.8
 * Synched changes to XMRigCC 3.4.8

@@ -28,6 +28,8 @@ set(HEADERS
     src/net/JobResult.h
     src/net/strategies/DonateStrategy.h
     src/proxy/BindHost.h
+    src/cc/CCClient.h
+    src/proxy/CcServer.h
     src/proxy/Counters.h
     src/proxy/CustomDiff.h
     src/proxy/Error.h
@@ -80,6 +82,8 @@ set(SOURCES
     src/net/JobResult.cpp
     src/net/strategies/DonateStrategy.cpp
     src/proxy/BindHost.cpp
+    src/cc/CCClient.cpp
+    src/proxy/CcServer.cpp
     src/proxy/Counters.cpp
     src/proxy/CustomDiff.cpp
     src/proxy/Error.cpp

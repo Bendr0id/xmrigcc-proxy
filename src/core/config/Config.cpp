@@ -73,6 +73,7 @@ bool xmrig::Config::read(const IJsonReader &reader, const char *fileName)
     setCustomDiff(reader.getUint64("custom-diff", m_diff));
     setMode(reader.getString("mode"));
     setWorkersMode(reader.getValue("workers"));
+    m_ccServer.load(reader.getObject(CcServer::kField));
 
     const rapidjson::Value &bind = reader.getArray("bind");
     if (bind.IsArray()) {
@@ -118,6 +119,7 @@ void xmrig::Config::getJSON(rapidjson::Document &doc) const
     api.AddMember(StringRef(kApiWorkerId),          m_apiWorkerId.toJSON(), allocator);
     doc.AddMember(StringRef(kApi),                  api, allocator);
     doc.AddMember(StringRef(kHttp),                 m_http.toJSON(doc), allocator);
+    doc.AddMember(StringRef(CcServer::kField),      m_ccServer.toJSON(doc), allocator);
 
     doc.AddMember(StringRef(kBackground),           isBackground(), allocator);
 

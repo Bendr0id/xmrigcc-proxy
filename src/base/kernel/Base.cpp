@@ -25,6 +25,7 @@
 #include "base/io/json/JsonChain.h"
 #include "base/io/log/backends/ConsoleLog.h"
 #include "base/io/log/backends/FileLog.h"
+#include "base/io/log/backends/RemoteLog.h"
 #include "base/io/log/Log.h"
 #include "base/io/log/Tags.h"
 #include "base/io/Watcher.h"
@@ -199,6 +200,8 @@ int xmrig::Base::init()
     if (config()->logFile()) {
         Log::add(new FileLog(config()->logFile()));
     }
+    // keep recent lines in memory so the C&C push can ship them (same as the miner)
+    Log::add(new RemoteLog(1000));
 
 #   ifdef HAVE_SYSLOG_H
     if (config()->isSyslog()) {

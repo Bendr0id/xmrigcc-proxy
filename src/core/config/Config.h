@@ -24,6 +24,7 @@
 #include "base/kernel/config/BaseConfig.h"
 #include "base/tools/String.h"
 #include "proxy/BindHost.h"
+#include "proxy/CcServer.h"
 #include "proxy/workers/Workers.h"
 
 
@@ -63,6 +64,7 @@ public:
     inline bool isDonateOverProxy() const          { return m_pools.donateLevel() == 0; }
     inline bool isShouldSave() const               { return m_upgrade && isAutoSave(); }
     inline const BindHosts &bind() const           { return m_bind; }
+    inline const CcServer &ccServer() const        { return m_ccServer; }
     inline const String &accessLog() const         { return m_accessLog; }
     inline const String &password() const          { return m_password; }
     inline int mode() const                        { return m_mode; }
@@ -80,6 +82,7 @@ private:
     bool m_algoExt              = true;
     bool m_customDiffStats      = false;
     bool m_debug                = false;
+    CcServer m_ccServer;
     int m_mode                  = NICEHASH_MODE;
     int m_reuseTimeout          = 0;
     String m_accessLog;
